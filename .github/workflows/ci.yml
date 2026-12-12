@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [stable]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Check commit messages
+        if: github.event_name == 'pull_request'
+        run: |
+          while IFS= read -r message; do
+            printf '%s\n' "$message" > "$RUNNER_TEMP/commit-message"
+            node --experimental-strip-types scripts/validate-commit-message.ts "$RUNNER_TEMP/commit-message"
+          done < <(git log --format=%s "${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}")
+      - run: pnpm format --check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build

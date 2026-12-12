@@ -14,10 +14,11 @@ pnpm build       # production build
 pnpm start       # run production build
 pnpm lint        # eslint
 pnpm typecheck   # tsc --noEmit, no output
-pnpm format      # prettier --write on **/*.{ts,tsx}
+pnpm format --write  # project formatter (--check, --dry-run)
+pnpm test        # node:test on scripts/*.test.ts
 ```
 
-There is no test runner configured in this repo.
+Tests only cover the tooling in `scripts/`; the app has none. Git hooks (simple-git-hooks) format, lint and typecheck on commit and enforce `type(scope): description` messages.
 
 To add a shadcn/ui component: `npx shadcn@latest add <name>`, it's placed in `components/ui`.
 
@@ -46,5 +47,6 @@ To add a shadcn/ui component: `npx shadcn@latest add <name>`, it's placed in `co
 
 ## Code style
 
-- Prettier: no semicolons, double quotes, 80-char print width, trailing commas (ES5). `prettier-plugin-tailwindcss` auto-sorts class names, also applied inside `cn()` and `cva()` calls per `.prettierrc`'s `tailwindFunctions`.
+- Formatting goes through `scripts/format.ts` (Prettier plus the style plugin in `scripts/format-style.ts`): semicolons, double quotes, 160-char print width, no trailing commas. `components/ui` is excluded.
+  `prettier-plugin-tailwindcss` auto-sorts class names, also applied inside `cn()` and `cva()` calls per `.prettierrc`'s `tailwindFunctions`.
 - Components are typed as `FC` (from `"react"`) rather than implicit function declarations, e.g. `export const ProjectsSection: FC = () => { ... }`.

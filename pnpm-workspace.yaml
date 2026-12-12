@@ -1,6 +1,7 @@
 packages: []
 
 allowBuilds:
+  simple-git-hooks: false
   sharp: true
   unrs-resolver: true
   msw: false

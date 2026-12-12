@@ -24,6 +24,8 @@ SIMPLIST_API_KEY=<Your Simplist API Key>
 
 ## 🚀 Running Locally
 
+Requires Node.js 22.22.1 or later and pnpm.
+
 1. Clone the repository:
 
 ```bash
@@ -54,10 +56,24 @@ pnpm build
 pnpm start
 ```
 
+## ✅ Code Quality
+
+`pnpm install` sets up the git hooks ([simple-git-hooks](https://github.com/toplenboren/simple-git-hooks)):
+
+- **pre-commit**: formats and lints staged TypeScript files, then type-checks the project.
+- **commit-msg**: requires `type(scope): description` (description of 72 characters at most, no `Co-Authored-By`).
+
+```bash
+pnpm format --write   # or --check, --dry-run
+pnpm lint
+pnpm typecheck
+pnpm test
+```
+
 ## 📁 Project Structure
 
 ```
-new-website/
+website/
 ├── app/                    # Next.js App Router pages
 │   ├── posts/[slug]/      # Blog article pages
 │   ├── projects/          # Full projects list

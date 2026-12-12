@@ -8,8 +8,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "format": "prettier --write \"**/*.{ts,tsx}\"",
-    "typecheck": "tsc --noEmit"
+    "format": "node --experimental-strip-types scripts/format.ts",
+    "typecheck": "tsc --noEmit",
+    "prepare": "simple-git-hooks",
+    "test": "node --experimental-strip-types --test \"scripts/*.test.ts\""
   },
   "dependencies": {
     "@remixicon/react": "^4.9.0",
@@ -39,9 +41,25 @@
     "@types/react-syntax-highlighter": "^15.5.13",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.2.10",
+    "lint-staged": "^17.7.0",
     "prettier": "^3.9.6",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "simple-git-hooks": "^2.14.0",
     "tailwindcss": "^4.3.3",
     "typescript": "^6.0.3"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22.22.1"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm exec lint-staged && pnpm typecheck",
+    "commit-msg": "node --experimental-strip-types scripts/validate-commit-message.ts \"$1\""
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "pnpm format --write",
+      "eslint"
+    ]
   }
 }
