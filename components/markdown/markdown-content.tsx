@@ -26,40 +26,32 @@ const cleanCode = (code: string) => {
     .replace(/\n$/, "");
 };
 
-type MarkdownContentProps = {
-  content: string;
-};
+type MarkdownContentProps = { content: string };
 
 export const MarkdownContent: FC<MarkdownContentProps> = ({ content }) => (
   <ReactMarkdown
     remarkPlugins={[remarkGfm]}
     components={{
-      h1: ({ ...props }) => <h1 className={cn(lastik.className, "text-3xl mt-8 mb-2")} {...props} />,
-      h2: ({ ...props }) => <h2 className={cn(lastik.className, "text-2xl mt-6 mb-2")} {...props} />,
-      h3: ({ ...props }) => <h3 className={cn(lastik.className, "text-xl mt-4 mb-1")} {...props} />,
-      h4: ({ ...props }) => <h4 className="text-lg font-semibold mt-4 mb-1" {...props} />,
-      h5: ({ ...props }) => <h5 className="text-base font-semibold mt-4 mb-1" {...props} />,
-      h6: ({ ...props }) => <h6 className="text-sm font-semibold mt-4 mb-1" {...props} />,
-      p: ({ ...props }) => <p className="mb-3 text-muted-foreground leading-relaxed" {...props} />,
+      h1: ({ ...props }) => <h1 className={cn(lastik.className, "mt-8 mb-2 text-3xl")} {...props} />,
+      h2: ({ ...props }) => <h2 className={cn(lastik.className, "mt-6 mb-2 text-2xl")} {...props} />,
+      h3: ({ ...props }) => <h3 className={cn(lastik.className, "mt-4 mb-1 text-xl")} {...props} />,
+      h4: ({ ...props }) => <h4 className="mt-4 mb-1 text-lg font-semibold" {...props} />,
+      h5: ({ ...props }) => <h5 className="mt-4 mb-1 text-base font-semibold" {...props} />,
+      h6: ({ ...props }) => <h6 className="mt-4 mb-1 text-sm font-semibold" {...props} />,
+      p: ({ ...props }) => <p className="mb-3 leading-relaxed text-muted-foreground" {...props} />,
       hr: ({ ...props }) => <hr className="my-8 border-border" {...props} />,
-      ul: ({ ...props }) => <ul className="list-disc mb-4 pl-6 text-muted-foreground space-y-1" {...props} />,
-      ol: ({ ...props }) => <ol className="list-decimal mb-4 pl-6 text-muted-foreground space-y-1" {...props} />,
+      ul: ({ ...props }) => <ul className="mb-4 list-disc space-y-1 pl-6 text-muted-foreground" {...props} />,
+      ol: ({ ...props }) => <ol className="mb-4 list-decimal space-y-1 pl-6 text-muted-foreground" {...props} />,
       li: ({ ...props }) => <li className="mb-1" {...props} />,
       a: ({ ...props }) => <a className="text-foreground underline underline-offset-2" {...props} />,
       blockquote: ({ ...props }) => (
-        <blockquote className="border-l-2 border-flag-blue pl-4 italic my-4 bg-card/40 border border-border rounded-md p-4" {...props} />
+        <blockquote className="my-4 rounded-md border border-l-2 border-border border-flag-blue bg-card/40 p-4 pl-4 italic" {...props} />
       ),
       img: ({ src, alt }) => {
         const isValidSrc = typeof src === "string" && (src.startsWith("/") || src.startsWith("http"));
         if (!isValidSrc) return null;
 
-        return (
-          <LightboxImage
-            alt={alt ?? ""}
-            src={src}
-            className="rounded-lg w-full h-auto max-w-full border border-border my-6"
-          />
-        );
+        return <LightboxImage alt={alt ?? ""} src={src} className="my-6 h-auto w-full max-w-full rounded-lg border border-border" />;
       },
       strong: ({ ...props }) => <strong className="font-bold text-foreground" {...props} />,
       em: ({ ...props }) => <em className="italic" {...props} />,
@@ -79,18 +71,18 @@ export const MarkdownContent: FC<MarkdownContentProps> = ({ content }) => (
             </SyntaxHighlighter>
           </CodeWindow>
         ) : (
-          <code className="bg-card border border-border text-foreground px-1.5 py-0.5 rounded text-sm font-mono" {...props}>
+          <code className="rounded border border-border bg-card px-1.5 py-0.5 font-mono text-sm text-foreground" {...props}>
             {children}
           </code>
         );
       },
       table: ({ ...props }) => (
-        <div className="overflow-x-auto my-6">
-          <table className="w-full border-collapse border border-border rounded-lg" {...props} />
+        <div className="my-6 overflow-x-auto">
+          <table className="w-full border-collapse rounded-lg border border-border" {...props} />
         </div>
       ),
       th: ({ ...props }) => <th className="border border-border px-4 py-2 text-left font-semibold" {...props} />,
-      td: ({ ...props }) => <td className="border border-border px-4 py-2 text-muted-foreground" {...props} />,
+      td: ({ ...props }) => <td className="border border-border px-4 py-2 text-muted-foreground" {...props} />
     }}
   >
     {content}

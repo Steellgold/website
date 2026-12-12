@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { useScrolled } from "@/hooks/use-scrolled";
 import { cn } from "@/lib/utils";
 import { RiQrCodeLine } from "@remixicon/react";
@@ -44,13 +37,7 @@ export const QrCodeFloatingButton = () => {
           <DialogDescription>{t("description")}</DialogDescription>
         </DialogHeader>
         <div className="mx-auto rounded-xl bg-white p-3">
-          <Image
-            src={QR_CODE_URL}
-            alt={t("alt")}
-            width={256}
-            height={256}
-            unoptimized
-          />
+          <Image src={QR_CODE_URL} alt={t("alt")} width={256} height={256} unoptimized />
         </div>
       </DialogContent>
     </Dialog>

@@ -15,7 +15,7 @@ export const generateMetadata = async (): Promise<Metadata> => {
     robots: { index: false, follow: false },
     openGraph: {},
     twitter: {},
-    alternates: {},
+    alternates: {}
   };
 };
 

@@ -22,20 +22,15 @@ export const CvFloatingButton: FC = () => {
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "flex items-center justify-center gap-0 h-10 px-2.5 rounded-full",
-        "bg-foreground text-background hover:bg-foreground/90 shadow-lg",
+        "flex h-10 items-center justify-center gap-0 rounded-full px-2.5",
+        "bg-foreground text-background shadow-lg hover:bg-foreground/90",
         "border border-border transition-all duration-300",
         isExpanded && "gap-2 px-4"
       )}
       aria-label="View CV"
     >
-      <RiDownloadLine className="w-5 h-5 shrink-0" />
-      <span
-        className={cn(
-          "grid grid-cols-[0fr] transition-all duration-300",
-          isExpanded && "grid-cols-[1fr]"
-        )}
-      >
+      <RiDownloadLine className="h-5 w-5 shrink-0" />
+      <span className={cn("grid grid-cols-[0fr] transition-all duration-300", isExpanded && "grid-cols-[1fr]")}>
         <span className="min-w-0 overflow-hidden text-sm whitespace-nowrap">{t("view")}</span>
       </span>
     </Link>

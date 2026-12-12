@@ -8,12 +8,7 @@ import { RiArrowLeftSLine, RiArrowRightSLine } from "@remixicon/react";
 import Image from "next/image";
 import { FC, MouseEvent, useEffect, useState } from "react";
 
-type GalleryLightboxProps = {
-  featured: CatPhoto;
-  featuredLifespan: string;
-  photos: CatPhoto[];
-  locale: "fr" | "en";
-};
+type GalleryLightboxProps = { featured: CatPhoto; featuredLifespan: string; photos: CatPhoto[]; locale: "fr" | "en" };
 
 export const GalleryLightbox: FC<GalleryLightboxProps> = ({ featured, featuredLifespan, photos, locale }) => {
   const allPhotos = [featured, ...photos];
@@ -58,7 +53,7 @@ export const GalleryLightbox: FC<GalleryLightboxProps> = ({ featured, featuredLi
         />
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {photos.map((photo, index) => (
           <PhotoTile key={photo.src} photo={photo} locale={locale} onClick={() => setOpenIndex(index + 1)} />
         ))}
@@ -67,7 +62,7 @@ export const GalleryLightbox: FC<GalleryLightboxProps> = ({ featured, featuredLi
       <Dialog open={openIndex !== null} onOpenChange={(open) => !open && close()}>
         <DialogContent
           onClick={close}
-          className="max-w-none w-screen h-screen sm:max-w-none p-0 rounded-none bg-black/95 ring-0 border-0 flex items-center justify-center"
+          className="flex h-screen w-screen max-w-none items-center justify-center rounded-none border-0 bg-black/95 p-0 ring-0 sm:max-w-none"
         >
           <DialogTitle className="sr-only">{current?.description[locale]}</DialogTitle>
 
@@ -78,25 +73,19 @@ export const GalleryLightbox: FC<GalleryLightboxProps> = ({ featured, featuredLi
                   stopPropagation(event);
                   goPrev();
                 }}
-                className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors z-10"
+                className="absolute top-1/2 left-2 z-10 -translate-y-1/2 rounded-full bg-white/10 p-2 transition-colors hover:bg-white/20 sm:left-6"
                 aria-label="Previous"
               >
-                <RiArrowLeftSLine className="w-6 h-6 text-white" />
+                <RiArrowLeftSLine className="h-6 w-6 text-white" />
               </button>
 
               <div
                 key={current.src}
                 onClick={stopPropagation}
-                className="relative max-w-[92vw] max-h-[85vh] w-full h-full animate-in fade-in duration-200"
+                className="relative h-full max-h-[85vh] w-full max-w-[92vw] animate-in duration-200 fade-in"
                 style={{ aspectRatio: `${current.width} / ${current.height}` }}
               >
-                <Image
-                  src={current.src}
-                  alt={current.description[locale]}
-                  fill
-                  className="object-contain"
-                  sizes="90vw"
-                />
+                <Image src={current.src} alt={current.description[locale]} fill className="object-contain" sizes="90vw" />
               </div>
 
               <button
@@ -104,24 +93,24 @@ export const GalleryLightbox: FC<GalleryLightboxProps> = ({ featured, featuredLi
                   stopPropagation(event);
                   goNext();
                 }}
-                className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors z-10"
+                className="absolute top-1/2 right-2 z-10 -translate-y-1/2 rounded-full bg-white/10 p-2 transition-colors hover:bg-white/20 sm:right-6"
                 aria-label="Next"
               >
-                <RiArrowRightSLine className="w-6 h-6 text-white" />
+                <RiArrowRightSLine className="h-6 w-6 text-white" />
               </button>
 
               <div
                 key={`${current.src}-caption`}
                 onClick={stopPropagation}
-                className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-0.5 text-center px-4 animate-in fade-in duration-200"
+                className="absolute bottom-6 left-1/2 flex -translate-x-1/2 animate-in flex-col items-center gap-0.5 px-4 text-center duration-200 fade-in"
               >
-                <span className="text-white text-sm font-medium">{names}</span>
-                <span className="text-white/80 text-xs">{current.description[locale]}</span>
-                {isFeatured && <span className="text-white/60 text-[11px]">{featuredLifespan}</span>}
+                <span className="text-sm font-medium text-white">{names}</span>
+                <span className="text-xs text-white/80">{current.description[locale]}</span>
+                {isFeatured && <span className="text-[11px] text-white/60">{featuredLifespan}</span>}
                 {ages && (
                   <div className="flex flex-col">
                     {ages.map((age) => (
-                      <span key={age} className="text-white/60 text-[11px]">
+                      <span key={age} className="text-[11px] text-white/60">
                         {age}
                       </span>
                     ))}

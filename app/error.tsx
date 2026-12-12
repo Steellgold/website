@@ -8,10 +8,7 @@ import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { FC, useEffect } from "react";
 
-type ErrorPageProps = {
-  error: Error & { digest?: string };
-  reset: () => void;
-};
+type ErrorPageProps = { error: Error & { digest?: string }; reset: () => void };
 
 const ErrorPage: FC<ErrorPageProps> = ({ error, reset }) => {
   const t = useTranslations("error");
@@ -29,7 +26,7 @@ const ErrorPage: FC<ErrorPageProps> = ({ error, reset }) => {
 
       <div className="flex flex-row gap-3">
         <Button onClick={() => reset()}>
-          <RiRefreshLine className="w-4 h-4" />
+          <RiRefreshLine className="h-4 w-4" />
           {t("retry")}
         </Button>
         <Button variant="outline" asChild>

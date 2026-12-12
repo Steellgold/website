@@ -1,8 +1,4 @@
-export const formatAge = (
-  birth: Date,
-  at: Date,
-  locale: "fr" | "en"
-): string => {
+export const formatAge = (birth: Date, at: Date, locale: "fr" | "en"): string => {
   let years = at.getFullYear() - birth.getFullYear();
   let months = at.getMonth() - birth.getMonth();
   const days = at.getDate() - birth.getDate();
@@ -21,11 +17,7 @@ export const formatAge = (
 };
 
 export const formatPhotoDate = (date: Date, locale: "fr" | "en"): string => {
-  const formatter = new Intl.DateTimeFormat(locale === "fr" ? "fr-FR" : "en-US", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
+  const formatter = new Intl.DateTimeFormat(locale === "fr" ? "fr-FR" : "en-US", { day: "numeric", month: "long", year: "numeric" });
 
   return formatter.format(date);
 };
@@ -34,5 +26,4 @@ export const formatLifespan = (
   birth: Date,
   death: Date, // 🌹
   locale: "fr" | "en"
-): string =>
-  `${formatPhotoDate(birth, locale)} – ${formatPhotoDate(death, locale)}`;
+): string => `${formatPhotoDate(birth, locale)} – ${formatPhotoDate(death, locale)}`;

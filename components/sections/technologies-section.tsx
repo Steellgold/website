@@ -9,7 +9,7 @@ export const TechnologiesSection: FC = () => {
   const t = useTranslations("technologies");
 
   return (
-    <section className="flex flex-col gap-3 w-full mt-12">
+    <section className="mt-12 flex w-full flex-col gap-3">
       <h2 className={cn("text-2xl sm:text-3xl", lastik.className)}>{t("title")}</h2>
       <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
         {TECHNOLOGIES_GRID.map((name) => (

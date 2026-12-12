@@ -1,39 +1,37 @@
-"use server"
+"use server";
 
-import type { DiscordPresence } from "@/type/discord"
-import { headers } from "next/headers"
+import type { DiscordPresence } from "@/type/discord";
+import { headers } from "next/headers";
 
 export const getDiscordPresence = async (): Promise<DiscordPresence | null> => {
-  const headersList = await headers()
-  const host = headersList.get("host")
+  const headersList = await headers();
+  const host = headersList.get("host");
 
-  const allowedDomain = /(^|\.)gaetanhus\.fr$|^localhost(:\d+)?$/
+  const allowedDomain = /(^|\.)gaetanhus\.fr$|^localhost(:\d+)?$/;
 
   if (!host || !allowedDomain.test(host)) {
     if (process.env.NODE_ENV === "development") {
-      console.log(`Discord access denied for host: ${host}`)
+      console.log(`Discord access denied for host: ${host}`);
     }
-    return null
+    return null;
   }
 
   try {
-    const response = await fetch("https://presence.steellgold.fr/", {
-      cache: "no-store",
-    })
+    const response = await fetch("https://presence.steellgold.fr/", { cache: "no-store" });
 
     if (!response.ok) {
       if (process.env.NODE_ENV === "development") {
-        console.error("Error fetching Discord presence:", response.statusText)
+        console.error("Error fetching Discord presence:", response.statusText);
       }
-      return null
+      return null;
     }
 
-    const data = await response.json()
-    return data as DiscordPresence
+    const data = await response.json();
+    return data as DiscordPresence;
   } catch (error) {
     if (process.env.NODE_ENV === "development") {
-      console.error("Error in getDiscordPresence action:", error)
+      console.error("Error in getDiscordPresence action:", error);
     }
-    return null
+    return null;
   }
-}
+};

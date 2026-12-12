@@ -9,16 +9,14 @@ import { FC } from "react";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description:
-    "A selection of full-stack projects built with Next.js, React and TypeScript, from open-source SaaS tools to freelance client work.",
+  description: "A selection of full-stack projects built with Next.js, React and TypeScript, from open-source SaaS tools to freelance client work.",
   alternates: { canonical: "/projects" },
   openGraph: {
     title: "Projects",
-    description:
-      "A selection of full-stack projects built with Next.js, React and TypeScript.",
+    description: "A selection of full-stack projects built with Next.js, React and TypeScript.",
     url: "/projects",
-    type: "website",
-  },
+    type: "website"
+  }
 };
 
 const Page: FC = async () => {
@@ -27,14 +25,14 @@ const Page: FC = async () => {
   const finishedProjects = PROJECTS.filter((p) => p.category === "finished");
 
   return (
-    <main className="max-w-3xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+    <main className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
       <BackLink />
 
-      <h1 className={cn("text-3xl sm:text-4xl mb-10", lastik.className)}>{t("title")}</h1>
+      <h1 className={cn("mb-10 text-3xl sm:text-4xl", lastik.className)}>{t("title")}</h1>
 
-      <div className="flex flex-col gap-3 mb-10">
-        <h2 className="text-sm uppercase tracking-wide text-muted-foreground">{t("categoryActive")}</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div className="mb-10 flex flex-col gap-3">
+        <h2 className="text-sm tracking-wide text-muted-foreground uppercase">{t("categoryActive")}</h2>
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {activeProjects.map((project, index) => (
             <ProjectCard key={project.name} project={project} showBanner priorityBanner={index === 0} />
           ))}
@@ -42,8 +40,8 @@ const Page: FC = async () => {
       </div>
 
       <div className="flex flex-col gap-3">
-        <h2 className="text-sm uppercase tracking-wide text-muted-foreground">{t("categoryFinished")}</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <h2 className="text-sm tracking-wide text-muted-foreground uppercase">{t("categoryFinished")}</h2>
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {finishedProjects.map((project) => (
             <ProjectCard key={project.name} project={project} showBanner />
           ))}

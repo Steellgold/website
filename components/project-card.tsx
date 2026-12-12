@@ -15,12 +15,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CSSProperties, FC, MouseEvent, useEffect, useState } from "react";
 
-type ProjectCardProps = {
-  project: Project;
-  showBanner?: boolean;
-  maxTechnologies?: number;
-  priorityBanner?: boolean;
-};
+type ProjectCardProps = { project: Project; showBanner?: boolean; maxTechnologies?: number; priorityBanner?: boolean };
 
 const imageSrc = (image: ProjectImage): string => (typeof image === "string" ? image : image.src);
 
@@ -50,7 +45,7 @@ export const ProjectCard: FC<ProjectCardProps> = ({ project, showBanner = false,
   const isCurrentlyActive = matchingActivities.length > 0;
   const [activeIndex, setActiveIndex] = useState(0);
   const activeActivity = isCurrentlyActive ? matchingActivities[activeIndex % matchingActivities.length] : undefined;
-  const activeEntry = activeActivity ? getPresenceAppEntry(activeActivity) ?? null : null;
+  const activeEntry = activeActivity ? (getPresenceAppEntry(activeActivity) ?? null) : null;
   const [now, setNow] = useState(() => Date.now());
   const images = project.images ?? [];
   const visibleTechnologies = maxTechnologies ? project.technologies.slice(0, maxTechnologies) : project.technologies;
@@ -98,7 +93,7 @@ export const ProjectCard: FC<ProjectCardProps> = ({ project, showBanner = false,
   return (
     <div
       className={cn(
-        "group relative flex flex-col overflow-hidden border border-border rounded-lg",
+        "group relative flex flex-col overflow-hidden rounded-lg border border-border",
         previewImage ? "bg-card" : "bg-card/40",
         isCurrentlyActive && "ring-1",
         isCurrentlyActive && previewImage && "transition-shadow duration-300 hover:ring-0"
@@ -107,7 +102,7 @@ export const ProjectCard: FC<ProjectCardProps> = ({ project, showBanner = false,
     >
       {previewImage && (
         <div
-          className="absolute inset-x-0 top-0 h-48 overflow-hidden cursor-pointer"
+          className="absolute inset-x-0 top-0 h-48 cursor-pointer overflow-hidden"
           onClick={openLightbox}
           role="button"
           tabIndex={0}
@@ -131,20 +126,15 @@ export const ProjectCard: FC<ProjectCardProps> = ({ project, showBanner = false,
         </div>
       )}
 
-      <div
-        className={cn(
-          "relative z-10 flex flex-col gap-2 h-full px-4 sm:px-5 pb-4 sm:pb-5",
-          previewImage ? "pt-32 pointer-events-none" : "pt-4 sm:pt-5"
-        )}
-      >
-        <div className="flex items-center justify-between gap-2 flex-wrap pointer-events-auto">
+      <div className={cn("relative z-10 flex h-full flex-col gap-2 px-4 pb-4 sm:px-5 sm:pb-5", previewImage ? "pointer-events-none pt-32" : "pt-4 sm:pt-5")}>
+        <div className="pointer-events-auto flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-lg font-semibold whitespace-nowrap">
             <Link href={project.url} target="_blank" rel="noopener noreferrer">
               {project.name}
             </Link>
           </h3>
 
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex shrink-0 items-center gap-1.5">
             {hasAward && project.githubUrl ? (
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -152,9 +142,9 @@ export const ProjectCard: FC<ProjectCardProps> = ({ project, showBanner = false,
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center w-6 h-6 border border-border rounded-md text-muted-foreground hover:text-foreground hover:border-white/30 transition-colors"
+                    className="flex h-6 w-6 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:border-white/30 hover:text-foreground"
                   >
-                    <RiGithubFill className="w-3.5 h-3.5" />
+                    <RiGithubFill className="h-3.5 w-3.5" />
                   </Link>
                 </TooltipTrigger>
                 <TooltipContent>{project.status}</TooltipContent>
@@ -164,15 +154,13 @@ export const ProjectCard: FC<ProjectCardProps> = ({ project, showBanner = false,
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1 text-xs border border-border rounded-md px-2 py-0.5 text-muted-foreground hover:text-foreground hover:border-white/30 transition-colors"
+                className="flex items-center gap-1 rounded-md border border-border px-2 py-0.5 text-xs text-muted-foreground transition-colors hover:border-white/30 hover:text-foreground"
               >
-                <RiGithubFill className="w-3 h-3" />
+                <RiGithubFill className="h-3 w-3" />
                 {project.status}
               </Link>
             ) : (
-              <span className="text-xs border border-border rounded-md px-2 py-0.5 text-muted-foreground">
-                {project.status}
-              </span>
+              <span className="rounded-md border border-border px-2 py-0.5 text-xs text-muted-foreground">{project.status}</span>
             )}
 
             {hasAward && (
@@ -180,9 +168,9 @@ export const ProjectCard: FC<ProjectCardProps> = ({ project, showBanner = false,
                 href={project.awards![0]}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1 text-xs bg-[#F3FF45] text-black rounded-md px-2 py-0.5 font-medium"
+                className="flex items-center gap-1 rounded-md bg-[#F3FF45] px-2 py-0.5 text-xs font-medium text-black"
               >
-                <RiAwardFill className="w-3 h-3" />
+                <RiAwardFill className="h-3 w-3" />
                 {t("awardBadge")}
               </Link>
             )}
@@ -194,9 +182,9 @@ export const ProjectCard: FC<ProjectCardProps> = ({ project, showBanner = false,
                     href={project.chromeWebStoreUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center w-6 h-6 border border-border rounded-md text-muted-foreground hover:text-foreground hover:border-white/30 transition-colors"
+                    className="flex h-6 w-6 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:border-white/30 hover:text-foreground"
                   >
-                    <Icon_ChromeWebStore className="w-3.5 h-3.5" />
+                    <Icon_ChromeWebStore className="h-3.5 w-3.5" />
                   </Link>
                 </TooltipTrigger>
                 <TooltipContent>Chrome Web Store</TooltipContent>
@@ -210,9 +198,9 @@ export const ProjectCard: FC<ProjectCardProps> = ({ project, showBanner = false,
                     href={project.npmUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center w-6 h-6 border border-border rounded-md text-muted-foreground hover:text-foreground hover:border-white/30 transition-colors overflow-hidden"
+                    className="flex h-6 w-6 items-center justify-center overflow-hidden rounded-md border border-border text-muted-foreground transition-colors hover:border-white/30 hover:text-foreground"
                   >
-                    <Icon_Npm className="w-3.5 h-3.5" />
+                    <Icon_Npm className="h-3.5 w-3.5" />
                   </Link>
                 </TooltipTrigger>
                 <TooltipContent>npm</TooltipContent>
@@ -223,25 +211,21 @@ export const ProjectCard: FC<ProjectCardProps> = ({ project, showBanner = false,
 
         {isCurrentlyActive && activeActivity && activeEntry && (
           <span
-            className="flex items-center gap-1.5 w-full text-xs border rounded-md px-2 py-0.5 pointer-events-auto"
+            className="pointer-events-auto flex w-full items-center gap-1.5 rounded-md border px-2 py-0.5 text-xs"
             style={{ borderColor: `${activeEntry.color}40` }}
           >
-            <activeEntry.icon className="w-3 h-3 shrink-0" style={{ color: activeEntry.color }} />
-            {activeActivity.details && (
-              <span className="line-clamp-1 break-all">{activeActivity.details}</span>
-            )}
-            <span className="flex items-center gap-1.5 shrink-0 ml-auto">
+            <activeEntry.icon className="h-3 w-3 shrink-0" style={{ color: activeEntry.color }} />
+            {activeActivity.details && <span className="line-clamp-1 break-all">{activeActivity.details}</span>}
+            <span className="ml-auto flex shrink-0 items-center gap-1.5">
               {formatElapsedShort(activeActivity.timestamps?.start, now) && (
-                <span className="text-muted-foreground shrink-0">
-                  {formatElapsedShort(activeActivity.timestamps?.start, now)}
-                </span>
+                <span className="shrink-0 text-muted-foreground">{formatElapsedShort(activeActivity.timestamps?.start, now)}</span>
               )}
               {matchingActivities.length > 1 && (
-                <span className="flex items-center gap-0.5 shrink-0">
+                <span className="flex shrink-0 items-center gap-0.5">
                   {matchingActivities.map((activity, index) => (
                     <span
                       key={`${activity.name}-${index}`}
-                      className={cn("w-1 h-1 rounded-full", index === activeIndex % matchingActivities.length ? "bg-foreground" : "bg-muted-foreground/30")}
+                      className={cn("h-1 w-1 rounded-full", index === activeIndex % matchingActivities.length ? "bg-foreground" : "bg-muted-foreground/30")}
                     />
                   ))}
                 </span>
@@ -250,21 +234,11 @@ export const ProjectCard: FC<ProjectCardProps> = ({ project, showBanner = false,
           </span>
         )}
 
-        <Link
-          href={project.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-sm text-muted-foreground leading-relaxed pointer-events-auto"
-        >
+        <Link href={project.url} target="_blank" rel="noopener noreferrer" className="pointer-events-auto text-sm leading-relaxed text-muted-foreground">
           {project.description[locale] ?? project.description.en}
         </Link>
 
-        <div
-          className={cn(
-            "flex gap-1.5 mt-auto pt-1 pointer-events-auto",
-            maxTechnologies ? "flex-nowrap overflow-hidden" : "flex-wrap"
-          )}
-        >
+        <div className={cn("pointer-events-auto mt-auto flex gap-1.5 pt-1", maxTechnologies ? "flex-nowrap overflow-hidden" : "flex-wrap")}>
           {visibleTechnologies.map((tech) => (
             <SkillBadge key={tech} name={tech} minimized />
           ))}
@@ -272,7 +246,7 @@ export const ProjectCard: FC<ProjectCardProps> = ({ project, showBanner = false,
           {hiddenTechnologies.length > 0 && (
             <Tooltip>
               <TooltipTrigger asChild>
-                <span className="inline-flex items-center justify-center shrink-0 rounded-md border border-border bg-card text-xs px-1.5 py-1 text-muted-foreground">
+                <span className="inline-flex shrink-0 items-center justify-center rounded-md border border-border bg-card px-1.5 py-1 text-xs text-muted-foreground">
                   +{hiddenTechnologies.length}
                 </span>
               </TooltipTrigger>
@@ -286,7 +260,7 @@ export const ProjectCard: FC<ProjectCardProps> = ({ project, showBanner = false,
         <Dialog open={lightboxIndex !== null} onOpenChange={(open) => !open && close()}>
           <DialogContent
             onClick={close}
-            className="max-w-none w-screen h-screen sm:max-w-none p-0 rounded-none bg-black/95 ring-0 border-0 flex items-center justify-center"
+            className="flex h-screen w-screen max-w-none items-center justify-center rounded-none border-0 bg-black/95 p-0 ring-0 sm:max-w-none"
           >
             <DialogTitle className="sr-only">{project.name}</DialogTitle>
 
@@ -298,17 +272,17 @@ export const ProjectCard: FC<ProjectCardProps> = ({ project, showBanner = false,
                       stopPropagation(event);
                       goPrev();
                     }}
-                    className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors z-10"
+                    className="absolute top-1/2 left-2 z-10 -translate-y-1/2 rounded-full bg-white/10 p-2 transition-colors hover:bg-white/20 sm:left-6"
                     aria-label="Previous"
                   >
-                    <RiArrowLeftSLine className="w-6 h-6 text-white" />
+                    <RiArrowLeftSLine className="h-6 w-6 text-white" />
                   </button>
                 )}
 
                 <div
                   key={imageSrc(currentImage)}
                   onClick={stopPropagation}
-                  className="relative max-w-[92vw] max-h-[85vh] w-full h-full animate-in fade-in duration-200"
+                  className="relative h-full max-h-[85vh] w-full max-w-[92vw] animate-in duration-200 fade-in"
                 >
                   <Image
                     src={imageSrc(currentImage)}
@@ -325,19 +299,16 @@ export const ProjectCard: FC<ProjectCardProps> = ({ project, showBanner = false,
                       stopPropagation(event);
                       goNext();
                     }}
-                    className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors z-10"
+                    className="absolute top-1/2 right-2 z-10 -translate-y-1/2 rounded-full bg-white/10 p-2 transition-colors hover:bg-white/20 sm:right-6"
                     aria-label="Next"
                   >
-                    <RiArrowRightSLine className="w-6 h-6 text-white" />
+                    <RiArrowRightSLine className="h-6 w-6 text-white" />
                   </button>
                 )}
 
-                <div
-                  onClick={stopPropagation}
-                  className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-0.5 text-center px-4"
-                >
-                  {currentAlt && <span className="text-white text-sm">{currentAlt}</span>}
-                  <span className="text-white/60 text-xs">
+                <div onClick={stopPropagation} className="absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-0.5 px-4 text-center">
+                  {currentAlt && <span className="text-sm text-white">{currentAlt}</span>}
+                  <span className="text-xs text-white/60">
                     {lightboxIndex + 1} / {images.length}
                   </span>
                 </div>

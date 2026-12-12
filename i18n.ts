@@ -33,8 +33,5 @@ export default getRequestConfig(async () => {
     locale = localeFromAcceptLanguage(headerStore.get("accept-language")) ?? defaultLocale;
   }
 
-  return {
-    locale,
-    messages: (await import(`@/messages/${locale}.json`)).default,
-  };
+  return { locale, messages: (await import(`@/messages/${locale}.json`)).default };
 });

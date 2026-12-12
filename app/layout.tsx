@@ -36,28 +36,20 @@ export const generateMetadata = async (): Promise<Metadata> => {
       title: SITE_NAME,
       description: SITE_DESCRIPTION,
       locale: openGraphLocale,
-      images: [SITE_OG_IMAGE],
+      images: [SITE_OG_IMAGE]
     },
-    twitter: {
-      card: "summary_large_image",
-      creator: TWITTER_HANDLE,
-      images: [SITE_OG_IMAGE],
-    },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: { index: true, follow: true, "max-image-preview": "large" },
-    },
-    alternates: { canonical: SITE_URL },
+    twitter: { card: "summary_large_image", creator: TWITTER_HANDLE, images: [SITE_OG_IMAGE] },
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
+    alternates: { canonical: SITE_URL }
   };
 };
 
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" }
   ],
-  colorScheme: "dark light",
+  colorScheme: "dark light"
 };
 
 const RootLayout: FC<PropsWithChildren> = async ({ children }) => {
@@ -65,11 +57,7 @@ const RootLayout: FC<PropsWithChildren> = async ({ children }) => {
   const messages = await getMessages();
 
   return (
-    <html
-      lang={locale}
-      className={cn(geist.variable, geistMono.variable, lastik.variable, handwritten.variable)}
-      suppressHydrationWarning
-    >
+    <html lang={locale} className={cn(geist.variable, geistMono.variable, lastik.variable, handwritten.variable)} suppressHydrationWarning>
       <body className="bg-background text-foreground antialiased selection:bg-foreground selection:text-background">
         <StructuredData locale={locale} />
         <NextIntlClientProvider messages={messages}>
@@ -83,18 +71,8 @@ const RootLayout: FC<PropsWithChildren> = async ({ children }) => {
             </TooltipProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
-        <Script
-          defer
-          src="https://stats.nowly.me/script.js"
-          data-website-id="5163f1f1-7785-4e3c-a5fe-ade98df0976b"
-          strategy="afterInteractive"
-        />
-        <Script
-          defer
-          src="https://stats.nowly.me/recorder.js"
-          data-website-id="5163f1f1-7785-4e3c-a5fe-ade98df0976b"
-          strategy="afterInteractive"
-        />
+        <Script defer src="https://stats.nowly.me/script.js" data-website-id="5163f1f1-7785-4e3c-a5fe-ade98df0976b" strategy="afterInteractive" />
+        <Script defer src="https://stats.nowly.me/recorder.js" data-website-id="5163f1f1-7785-4e3c-a5fe-ade98df0976b" strategy="afterInteractive" />
       </body>
     </html>
   );

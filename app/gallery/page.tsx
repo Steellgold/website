@@ -12,12 +12,7 @@ export const metadata: Metadata = {
   title: "Gallery",
   description: "Gaëtan's cat photo gallery, a little break from code.",
   alternates: { canonical: "/gallery" },
-  openGraph: {
-    title: "Gallery",
-    description: "Gaëtan's cat photo gallery, a little break from code.",
-    url: "/gallery",
-    type: "website",
-  },
+  openGraph: { title: "Gallery", description: "Gaëtan's cat photo gallery, a little break from code.", url: "/gallery", type: "website" }
 };
 
 const Page: FC = async () => {
@@ -26,17 +21,12 @@ const Page: FC = async () => {
   const kittyLifespan = formatLifespan(KITTY.birth, KITTY.death, locale);
 
   return (
-    <main className="max-w-3xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+    <main className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
       <BackLink />
 
-      <h1 className={cn("text-4xl sm:text-5xl mb-10", handwritten.className)}>{t("teaserTitle")}</h1>
+      <h1 className={cn("mb-10 text-4xl sm:text-5xl", handwritten.className)}>{t("teaserTitle")}</h1>
 
-      <GalleryLightbox
-        featured={KITTY_FEATURED_PHOTO}
-        featuredLifespan={kittyLifespan}
-        photos={GALLERY_PHOTOS}
-        locale={locale}
-      />
+      <GalleryLightbox featured={KITTY_FEATURED_PHOTO} featuredLifespan={kittyLifespan} photos={GALLERY_PHOTOS} locale={locale} />
     </main>
   );
 };

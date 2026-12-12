@@ -8,7 +8,7 @@ import { FC } from "react";
 
 const Page: FC = () => {
   return (
-    <main className="max-w-3xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+    <main className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
       <HeaderSection />
       <TechnologiesSection />
       <ProjectsSection />

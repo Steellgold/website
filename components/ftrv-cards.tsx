@@ -7,18 +7,8 @@ export const FtrvCards = async () => {
   const t = await getTranslations("ftrv");
   const locale = (await getLocale()) as keyof typeof CV_URLS;
   const cards = [
-    {
-      title: t("portfolio.title"),
-      description: t("portfolio.description"),
-      href: "/",
-      external: false,
-    },
-    {
-      title: t("resume.title"),
-      description: t("resume.description"),
-      href: CV_URLS[locale] ?? CV_URLS.en,
-      external: true,
-    },
+    { title: t("portfolio.title"), description: t("portfolio.description"), href: "/", external: false },
+    { title: t("resume.title"), description: t("resume.description"), href: CV_URLS[locale] ?? CV_URLS.en, external: true }
   ];
 
   return (

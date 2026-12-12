@@ -4,22 +4,17 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { FC } from "react";
 
-type SkillBadgeProps = {
-  name: SkillName;
-  minimized?: boolean;
-  size?: "default" | "xs";
-  className?: string;
-};
+type SkillBadgeProps = { name: SkillName; minimized?: boolean; size?: "default" | "xs"; className?: string };
 
 export const SkillBadge: FC<SkillBadgeProps> = ({ name, minimized = false, size = "default", className }) => {
   const { icon: Icon, url } = SKILLS[name];
   const iconClass = size === "xs" ? "w-3 h-3 shrink-0" : "w-3.5 h-3.5 shrink-0";
   const badgeClass = cn(
     "inline-flex items-center gap-1.5 rounded-md border border-border bg-card",
-    "hover:bg-accent transition-colors",
-    minimized && "text-xs px-1.5 py-1",
-    !minimized && size === "xs" && "text-xs px-1.5 py-0.5",
-    !minimized && size === "default" && "text-sm px-[9.5px] py-[5.5px]",
+    "transition-colors hover:bg-accent",
+    minimized && "px-1.5 py-1 text-xs",
+    !minimized && size === "xs" && "px-1.5 py-0.5 text-xs",
+    !minimized && size === "default" && "px-[9.5px] py-[5.5px] text-sm",
     className
   );
 

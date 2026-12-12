@@ -13,24 +13,15 @@ export const GalleryTeaserSection: FC = () => {
   const t = useTranslations("gallery");
 
   return (
-    <section className="flex flex-col items-center justify-center gap-7 w-full mt-12">
-      <div className="relative w-28 h-36 shrink-0 mx-4">
+    <section className="mt-12 flex w-full flex-col items-center justify-center gap-7">
+      <div className="relative mx-4 h-36 w-28 shrink-0">
         {TEASER_PHOTOS.map((photo, index) => (
           <div
             key={photo.src}
-            className={cn(
-              "absolute inset-0 rounded-2xl border border-border overflow-hidden shadow-lg",
-              TRANSFORMS[index]
-            )}
+            className={cn("absolute inset-0 overflow-hidden rounded-2xl border border-border shadow-lg", TRANSFORMS[index])}
             style={{ zIndex: index }}
           >
-            <Image
-              src={photo.src}
-              alt=""
-              width={photo.width}
-              height={photo.height}
-              className="w-full h-full object-cover"
-            />
+            <Image src={photo.src} alt="" width={photo.width} height={photo.height} className="h-full w-full object-cover" />
           </div>
         ))}
       </div>
@@ -40,7 +31,7 @@ export const GalleryTeaserSection: FC = () => {
         <p className="text-muted-foreground">{t("teaserSubtitle")}</p>
         <Link
           href="/gallery"
-          className="inline-flex items-center rounded-full bg-primary text-primary-foreground px-4 py-1.5 text-sm font-medium hover:opacity-90 transition-opacity mt-1"
+          className="mt-1 inline-flex items-center rounded-full bg-primary px-4 py-1.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
         >
           {t("cta")}
         </Link>

@@ -24,7 +24,7 @@ import {
   Icon_Upstash,
   Icon_Vercel,
   Icon_Webpack,
-  Icon_Zod,
+  Icon_Zod
 } from "@/components/tech-icons";
 import { FC, SVGProps } from "react";
 
@@ -56,10 +56,7 @@ export type SkillName =
   | "Webpack"
   | "Railway";
 
-type SkillEntry = {
-  icon: FC<SVGProps<SVGSVGElement>>;
-  url: string;
-};
+type SkillEntry = { icon: FC<SVGProps<SVGSVGElement>>; url: string };
 
 export const SKILLS: Record<SkillName, SkillEntry> = {
   TypeScript: { icon: Icon_TypeScript, url: "https://www.typescriptlang.org" },
@@ -87,7 +84,7 @@ export const SKILLS: Record<SkillName, SkillEntry> = {
   Symfony: { icon: Icon_Symfony, url: "https://symfony.com" },
   Twig: { icon: Icon_Twig, url: "https://twig.symfony.com" },
   Webpack: { icon: Icon_Webpack, url: "https://webpack.js.org" },
-  Railway: { icon: Icon_Railway, url: "https://railway.app" },
+  Railway: { icon: Icon_Railway, url: "https://railway.app" }
 };
 
 export const TECHNOLOGIES_GRID: SkillName[] = [
@@ -111,5 +108,5 @@ export const TECHNOLOGIES_GRID: SkillName[] = [
   "Turborepo",
   "Zod",
   "OpenAI",
-  "Stripe",
+  "Stripe"
 ];

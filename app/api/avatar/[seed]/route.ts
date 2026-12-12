@@ -1,25 +1,18 @@
-type RouteProps = {
-  params: Promise<{
-    seed: string
-  }>
-}
+type RouteProps = { params: Promise<{ seed: string }> };
 
 const hashString = (value: string): number => {
   return [...value].reduce((hash, char) => {
-    return char.charCodeAt(0) + ((hash << 5) - hash)
-  }, 0)
-}
+    return char.charCodeAt(0) + ((hash << 5) - hash);
+  }, 0);
+};
 
-export const GET = async (
-  _request: Request,
-  { params }: RouteProps
-): Promise<Response> => {
-  const { seed } = await params
-  const hash = Math.abs(hashString(seed))
+export const GET = async (_request: Request, { params }: RouteProps): Promise<Response> => {
+  const { seed } = await params;
+  const hash = Math.abs(hashString(seed));
 
-  const hue1 = hash % 360
-  const hue2 = (hash + 80) % 360
-  const hue3 = (hash + 180) % 360
+  const hue1 = hash % 360;
+  const hue2 = (hash + 80) % 360;
+  const hue3 = (hash + 180) % 360;
 
   const svg = `
     <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256">
@@ -46,12 +39,7 @@ export const GET = async (
         filter="url(#blur)"
       />
     </svg>
-  `
+  `;
 
-  return new Response(svg, {
-    headers: {
-      "Content-Type": "image/svg+xml",
-      "Cache-Control": "public, max-age=31536000, immutable",
-    },
-  })
-}
+  return new Response(svg, { headers: { "Content-Type": "image/svg+xml", "Cache-Control": "public, max-age=31536000, immutable" } });
+};
