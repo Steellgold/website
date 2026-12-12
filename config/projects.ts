@@ -1,12 +1,14 @@
-export type ProjectStatus = "Open-Source" | "Freelance" | "Private" | "In Progress" | "Refactoring" | "Miscellaneous";
-export type ProjectCategory = "active" | "finished";
+import type { SkillName } from "@/config/skills";
+
+type ProjectStatus = "Open-Source" | "Freelance" | "Private" | "In Progress" | "Refactoring" | "Miscellaneous";
+type ProjectCategory = "active" | "finished";
 
 export type ProjectImage = string | { src: string; alt?: { en: string; fr: string } };
 
 export type Project = {
   name: string;
   description: { en: string; fr: string };
-  technologies: string[];
+  technologies: SkillName[];
   status: ProjectStatus;
   category: ProjectCategory;
   featured?: boolean;

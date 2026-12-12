@@ -2,8 +2,8 @@
 
 import { PhotoTile } from "@/components/photo-tile";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { KITTY, NOISETTE, type CatPhoto } from "@/config/gallery";
-import { formatAge } from "@/lib/pet-age";
+import type { CatPhoto } from "@/config/gallery";
+import { catAges, catNames } from "@/lib/cats";
 import { RiArrowLeftSLine, RiArrowRightSLine } from "@remixicon/react";
 import Image from "next/image";
 import { FC, MouseEvent, useEffect, useState } from "react";
@@ -14,8 +14,6 @@ type GalleryLightboxProps = {
   photos: CatPhoto[];
   locale: "fr" | "en";
 };
-
-const CATS = { kitty: KITTY, noisette: NOISETTE };
 
 export const GalleryLightbox: FC<GalleryLightboxProps> = ({ featured, featuredLifespan, photos, locale }) => {
   const allPhotos = [featured, ...photos];
@@ -42,16 +40,8 @@ export const GalleryLightbox: FC<GalleryLightboxProps> = ({ featured, featuredLi
   const current = openIndex !== null ? allPhotos[openIndex] : null;
   const isFeatured = openIndex === 0;
 
-  const names = current ? current.cats.map((cat) => CATS[cat].name).join(locale === "fr" ? " et " : " and ") : "";
-
-  const ages =
-    current && !isFeatured && current.date
-      ? current.cats.map((cat) => {
-          const info = CATS[cat];
-          const age = formatAge(info.birth, current.date as Date, locale);
-          return current.cats.length > 1 ? `${info.name}: ${age}` : age;
-        })
-      : null;
+  const names = current ? catNames(current, locale) : "";
+  const ages = current && !isFeatured ? catAges(current, locale) : null;
 
   return (
     <>

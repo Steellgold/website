@@ -9,6 +9,9 @@ const nextConfig: NextConfig = {
     root: path.join(__dirname),
   },
   images: {
+    // The CDN sends no Cache-Control: without this, images are re-transformed every 4h.
+    // To update an image, give it a new filename.
+    minimumCacheTTL: 60 * 60 * 24 * 31,
     remotePatterns: [
       { protocol: "https", hostname: "cdn.gaetanhus.fr", port: "", pathname: "/**" },
       { protocol: "https", hostname: "cdn.simplist.blog", port: "", pathname: "/**" },

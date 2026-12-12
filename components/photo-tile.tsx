@@ -1,5 +1,6 @@
-import { KITTY, NOISETTE, type CatPhoto } from "@/config/gallery";
-import { formatAge, formatPhotoDate } from "@/lib/pet-age";
+import type { CatPhoto } from "@/config/gallery";
+import { catAges, catNames } from "@/lib/cats";
+import { formatPhotoDate } from "@/lib/pet-age";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { CSSProperties, FC } from "react";
@@ -15,8 +16,6 @@ type PhotoTileProps = {
   onClick?: () => void;
 };
 
-const CATS = { kitty: KITTY, noisette: NOISETTE };
-
 export const PhotoTile: FC<PhotoTileProps> = ({
   photo,
   locale,
@@ -28,15 +27,8 @@ export const PhotoTile: FC<PhotoTileProps> = ({
   onClick,
 }) => {
   const zoom = photo.zoom ?? 1;
-  const names = photo.cats.map((cat) => CATS[cat].name).join(locale === "fr" ? " et " : " and ");
-
-  const ages = photo.date
-    ? photo.cats.map((cat) => {
-        const info = CATS[cat];
-        const age = formatAge(info.birth, photo.date as Date, locale);
-        return photo.cats.length > 1 ? `${info.name}: ${age}` : age;
-      })
-    : null;
+  const names = catNames(photo, locale);
+  const ages = catAges(photo, locale);
 
   return (
     <div

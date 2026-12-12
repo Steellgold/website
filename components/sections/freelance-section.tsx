@@ -1,6 +1,6 @@
 "use client";
 
-import { CONTACT_EMAIL } from "@/config/site";
+import { CONTACT_EMAIL, SOCIAL_LINKS } from "@/config/site";
 import { lastik } from "@/lib/font";
 import { cn } from "@/lib/utils";
 import { RiCheckLine, RiExternalLinkLine, RiFileCopyLine } from "@remixicon/react";
@@ -40,7 +40,7 @@ export const FreelanceSection: FC = () => {
 
         <div className="flex flex-row gap-2 w-full sm:w-auto sm:ml-auto">
           <Link
-            href="https://www.malt.fr/profile/gaetanhuszovits"
+            href={SOCIAL_LINKS.malt}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex flex-1 sm:flex-none items-center justify-center gap-1.5 rounded-md border border-border bg-card px-3 py-2 text-sm hover:bg-accent transition-colors"

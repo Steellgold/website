@@ -3,7 +3,7 @@
 import { DiscordPresenceWidget } from "@/components/discord-presence";
 import { SkillBadge } from "@/components/skill-badge";
 import { Social_Malt } from "@/components/social-icons";
-import { CV_URLS } from "@/config/site";
+import { CV_URLS, PERSON, SOCIAL_LINKS } from "@/config/site";
 import { lastik } from "@/lib/font";
 import { cn } from "@/lib/utils";
 import { RiDownloadLine, RiGithubFill, RiLinkedinBoxFill, RiTwitterXFill } from "@remixicon/react";
@@ -23,7 +23,7 @@ export const HeaderSection: FC = () => {
         <div className="flex flex-row items-center gap-3 sm:gap-4">
           <div className="flex shrink-0 self-center sm:self-auto relative">
             <Image
-              src="https://cdn.gaetanhus.fr/assets/me.png"
+              src={PERSON.image}
               alt="Gaëtan Huszovits"
               width={74}
               height={74}
@@ -64,22 +64,22 @@ export const HeaderSection: FC = () => {
           "*:border *:border-border *:rounded-md *:transition-colors"
         )}
       >
-        <Link href="https://www.linkedin.com/in/gaetanhus/" target="_blank" rel="noopener noreferrer" className="group">
+        <Link href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="group">
           <RiLinkedinBoxFill className="w-3.5 h-3.5 group-hover:text-[#0077B5]" />
           <span>LinkedIn</span>
         </Link>
 
-        <Link href="https://www.malt.fr/profile/gaetanhuszovits" target="_blank" rel="noopener noreferrer" className="group">
+        <Link href={SOCIAL_LINKS.malt} target="_blank" rel="noopener noreferrer" className="group">
           <Social_Malt className="w-3.5 h-3.5 group-hover:text-[#FC5656]" />
           <span>Malt</span>
         </Link>
 
-        <Link href="https://github.com/Steellgold" target="_blank" rel="noopener noreferrer" className="group">
+        <Link href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" className="group">
           <RiGithubFill className="w-3.5 h-3.5" />
           <span>GitHub</span>
         </Link>
 
-        <Link href="https://x.com/Steellgold" target="_blank" rel="noopener noreferrer" className="group">
+        <Link href={SOCIAL_LINKS.x} target="_blank" rel="noopener noreferrer" className="group">
           <RiTwitterXFill className="w-3.5 h-3.5" />
           <span>X</span>
         </Link>

@@ -13,7 +13,6 @@
     "pitch": "Sites vitrines, applications métier ou produits SaaS : je conçois des solutions sur-mesure, de l'idée au déploiement.",
     "quoteNote": "Devis gratuit",
     "maltCta": "Voir mon profil Malt",
-    "servicesPrimaryTitle": "Ce que je fais",
     "servicesPrimary": [
       "Sites vitrines / sites web sur-mesure",
       "Applications web / SaaS",
@@ -26,18 +25,13 @@
     "viewAll": "Voir tous les projets",
     "categoryActive": "Actif / en cours",
     "categoryFinished": "Terminé",
-    "featuredBadge": "Projet phare",
     "awardBadge": "Récompensé"
   },
   "cv": {
-    "title": "CV",
-    "view": "Voir le CV",
-    "download": "Télécharger le CV"
+    "view": "Voir le CV"
   },
   "blog": {
-    "title": "Blog",
-    "poweredBy": "Propulsé par",
-    "empty": "Aucun article pour le moment."
+    "title": "Blog"
   },
   "gallery": {
     "teaserTitle": "Mes chats",

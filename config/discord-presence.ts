@@ -2,7 +2,7 @@ import { Icon_Figma, Icon_VSCode } from "@/components/tech-icons"
 import type { DiscordActivity } from "@/type/discord"
 import { FC, SVGProps } from "react"
 
-export type DiscordPresenceAppEntry = {
+type DiscordPresenceAppEntry = {
   name: string
   color: string
   icon: FC<SVGProps<SVGSVGElement>>
@@ -11,7 +11,7 @@ export type DiscordPresenceAppEntry = {
 }
 
 /** Keyed by `activity.name` (lowercased), not `applicationId` — the presence bridge reuses the same applicationId across unrelated activities. */
-export const DISCORD_PRESENCE_APPS: Record<string, DiscordPresenceAppEntry> = {
+const DISCORD_PRESENCE_APPS: Record<string, DiscordPresenceAppEntry> = {
   "visual studio code": {
     name: "VS Code",
     color: "#007ACC",

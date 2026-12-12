@@ -13,7 +13,6 @@
     "pitch": "Showcase sites, business tools or SaaS products: I design custom solutions, from idea to deployment.",
     "quoteNote": "Free quote",
     "maltCta": "View my Malt profile",
-    "servicesPrimaryTitle": "What I do",
     "servicesPrimary": [
       "Showcase / custom websites",
       "Web applications / SaaS",
@@ -26,18 +25,13 @@
     "viewAll": "View all projects",
     "categoryActive": "Active / ongoing",
     "categoryFinished": "Finished",
-    "featuredBadge": "Flagship project",
     "awardBadge": "Award-winning"
   },
   "cv": {
-    "title": "Resume",
-    "view": "View resume",
-    "download": "Download resume"
+    "view": "View resume"
   },
   "blog": {
-    "title": "Blog",
-    "poweredBy": "Powered by",
-    "empty": "No articles yet."
+    "title": "Blog"
   },
   "gallery": {
     "teaserTitle": "My cats",
